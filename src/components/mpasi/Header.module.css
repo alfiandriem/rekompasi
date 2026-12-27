@@ -232,3 +232,29 @@
   .bottomItem svg { width: 1.25rem; height: 1.25rem; }
   .bottomItem.isActive { background: var(--em-soft-bg); color: var(--em-soft-fg); }
 }
+
+.installWrap {
+  position: relative;
+  flex-shrink: 0;
+}
+
+.iosPopover {
+  position: absolute;
+  top: calc(100% + 0.5rem);
+  right: 0;
+  z-index: 50;
+  width: min(17rem, calc(100vw - 2rem));
+  padding: 0.75rem 0.875rem;
+  border-radius: 0.75rem;
+  border: 1px solid var(--c-border-2);
+  background: var(--c-surface);
+  color: var(--c-text-800);
+  box-shadow: var(--shadow-sm);
+  font-size: 0.75rem;
+  line-height: 1.4;
+}
+
+:global(.dark) .iosPopover {
+  background: #0f172a;
+  color: #e2e8f0;
+}

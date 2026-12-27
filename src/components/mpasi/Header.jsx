@@ -1,10 +1,78 @@
 'use client';
 
-import React from 'react';
-import { CalendarDays, Carrot, CheckCircle2, ChefHat, Sun, Moon } from 'lucide-react';
+import React, { useEffect, useState } from 'react';
+import { CalendarDays, Carrot, CheckCircle2, ChefHat, Sun, Moon, Download } from 'lucide-react';
 import { cx } from '@/lib/cx';
 import shared from '@/styles/shared.module.css';
 import styles from './Header.module.css';
+
+function InstallIconButton() {
+  const [deferredPrompt, setDeferredPrompt] = useState(null);
+  const [isIos, setIsIos] = useState(false);
+  const [installed, setInstalled] = useState(false);
+  const [showIosGuide, setShowIosGuide] = useState(false);
+
+  useEffect(() => {
+    const ios = /iphone|ipad|ipod/i.test(window.navigator.userAgent);
+    const standalone =
+      window.matchMedia('(display-mode: standalone)').matches ||
+      window.navigator.standalone === true;
+
+    setIsIos(ios);
+    setInstalled(standalone);
+
+    const onBeforeInstall = (e) => {
+      e.preventDefault();
+      setDeferredPrompt(e);
+    };
+    const onInstalled = () => {
+      setInstalled(true);
+      setDeferredPrompt(null);
+      setShowIosGuide(false);
+    };
+
+    window.addEventListener('beforeinstallprompt', onBeforeInstall);
+    window.addEventListener('appinstalled', onInstalled);
+    return () => {
+      window.removeEventListener('beforeinstallprompt', onBeforeInstall);
+      window.removeEventListener('appinstalled', onInstalled);
+    };
+  }, []);
+
+  if (installed || (!deferredPrompt && !isIos)) return null;
+
+  const handleClick = async () => {
+    if (deferredPrompt) {
+      deferredPrompt.prompt();
+      await deferredPrompt.userChoice;
+      setDeferredPrompt(null);
+      return;
+    }
+    setShowIosGuide((prev) => !prev);
+  };
+
+  return (
+    <div className={styles.installWrap}>
+      <button
+        type="button"
+        onClick={handleClick}
+        className={styles.iconBtn}
+        aria-label="Install aplikasi rekoMPASI"
+        title="Install aplikasi"
+      >
+        <Download />
+      </button>
+
+      {showIosGuide && (
+        <div className={styles.iosPopover} role="dialog" aria-label="Panduan install iOS">
+          <p>
+            Di Safari, ketuk <strong>Share</strong> lalu pilih <strong>Add to Home Screen</strong>.
+          </p>
+        </div>
+      )}
+    </div>
+  );
+}
 
 export default function Header({ completedCoreCount, isDarkMode, setIsDarkMode, activeSection, scrollToSection }) {
   const navItems = [
@@ -49,7 +117,13 @@ export default function Header({ completedCoreCount, isDarkMode, setIsDarkMode, 
                 {completedCoreCount}/4
               </span>
             </div>
-            <button onClick={() => setIsDarkMode(!isDarkMode)} className={styles.iconBtn}>
+            <InstallIconButton />
+            <button
+              type="button"
+              onClick={() => setIsDarkMode(!isDarkMode)}
+              className={styles.iconBtn}
+              aria-label={isDarkMode ? 'Aktifkan mode terang' : 'Aktifkan mode gelap'}
+            >
               {isDarkMode ? <Sun /> : <Moon />}
             </button>
           </div>
@@ -63,6 +137,7 @@ export default function Header({ completedCoreCount, isDarkMode, setIsDarkMode, 
               return (
                 <button
                   key={item.id}
+                  type="button"
                   onClick={() => scrollToSection(item.id)}
                   className={cx(styles.navItem, isActive && styles.isActive)}
                 >
