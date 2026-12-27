@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
-import { ChefHat, ChevronRight, Info, BookOpen, Scale, Utensils, CheckCircle2, List, Share2 } from 'lucide-react';
+import { ChefHat, ChevronRight, Info, BookOpen, Scale, Utensils, List, Share2 } from 'lucide-react';
 import { formatIngredientAmount } from '@/lib/mpasi-utils';
 import { cx } from '@/lib/cx';
 import shared from '@/styles/shared.module.css';
@@ -70,10 +70,6 @@ export default function RecipeDetail({
             </p>
             <p className={styles.recipeSource}>Sumber resep: {activeRecipe.sourceRef}</p>
             <div className={styles.recipeActions}>
-              <button onClick={() => onApplyIngredients(activeRecipe)} className={cx(shared.btnPrimary, shared.btnPrimarySm)}>
-                <CheckCircle2 />
-                Cek kelengkapan gizi resep ini
-              </button>
               <button type="button" onClick={handleShare} className={styles.shareBtn}>
                 <Share2 />
                 Bagikan ke WhatsApp
@@ -191,57 +187,58 @@ export default function RecipeDetail({
             </div>
           </div>
 
-        <div className={styles.recipeSection}>
-          <div className={styles.sectionLabel}>Kandungan gizi per porsi</div>
-          <div className={styles.nutriGrid}>
-            {[
-              { name: 'Energi', value: n.energyKcal, unit: 'kkal', hex: '#10b981' },
-              { name: 'Karbohidrat', value: n.carbsGram, unit: 'g', hex: '#f59e0b' },
-              { name: 'Lemak', value: n.fatGram, unit: 'g', hex: '#0ea5e9' },
-              { name: 'Protein', value: n.proteinGram, unit: 'g', hex: '#f43f5e' },
-              { name: 'Zat besi', value: n.ironMg, unit: 'mg', hex: '#8b5cf6' },
-              { name: 'Zink', value: n.zincMg, unit: 'mg', hex: '#64748b' },
-            ].map((t) => (
-              <div key={t.name} className={styles.nutriTile}>
-                <span className={styles.nutriName}>
-                  <span className={styles.nutriDot} style={{ backgroundColor: t.hex }} />
-                  {t.name}
-                </span>
-                <span className={styles.nutriValue}>
-                  {fmtNum(t.value)} <span className={styles.nutriUnit}>{t.unit}</span>
-                </span>
-              </div>
-            ))}
-          </div>
-          <p className={shared.chartNote}>Nilai per porsi sesuai sumber resep. Resep ini menghasilkan {activeRecipe.servings} porsi.</p>
-        </div>
-
-        <div className={styles.recipeSection}>
-          <div className={styles.sectionLabel}>Resep lain yang cocok dengan bahanmu:</div>
-          <p className={shared.chartNote}>Angka pada tombol = jumlah bahan resep yang cocok dengan bahan yang kamu pilih, dan "Kurang" = bahan resep yang belum kamu pilih. Urut dari yang paling banyak cocok.</p>
-          <div className={styles.relatedList}>
-            {matchedRecipes.map(({ recipe, matchedNames }) => {
-              const isActive = activeRecipe?.id === recipe.id;
-              const kurang = missingIngredients(recipe, matchedNames);
-              return (
-                <button
-                  key={recipe.id}
-                  onClick={() => {
-                    onSelectRecipe(recipe.id);
-                    onApplyIngredients(recipe);
-                  }}
-                  className={cx(styles.relatedBtn, isActive && styles.isActive)}
-                >
-                  <span className={styles.relatedBtnMain}>
-                    {recipe.title}
-                    <span className={styles.relatedBtnScore} title={`${matchedNames.length} dari ${recipe.ingredients.length} bahan resep cocok dengan pilihanmu`}>{matchedNames.length}/{recipe.ingredients.length} bahan</span>
+          <div className={styles.recipeSection}>
+            <div className={styles.sectionLabel}>Kandungan gizi per porsi</div>
+            <div className={styles.nutriGrid}>
+              {[
+                { name: 'Energi', value: n.energyKcal, unit: 'kkal', hex: '#10b981' },
+                { name: 'Karbohidrat', value: n.carbsGram, unit: 'g', hex: '#f59e0b' },
+                { name: 'Lemak', value: n.fatGram, unit: 'g', hex: '#0ea5e9' },
+                { name: 'Protein', value: n.proteinGram, unit: 'g', hex: '#f43f5e' },
+                { name: 'Zat besi', value: n.ironMg, unit: 'mg', hex: '#8b5cf6' },
+                { name: 'Zink', value: n.zincMg, unit: 'mg', hex: '#64748b' },
+              ].map((t) => (
+                <div key={t.name} className={styles.nutriTile}>
+                  <span className={styles.nutriName}>
+                    <span className={styles.nutriDot} style={{ backgroundColor: t.hex }} />
+                    {t.name}
                   </span>
-                  {kurang.length > 0 && <span className={styles.relatedMissing}>Kurang: {summarizeNames(kurang)}</span>}
-                </button>
-              );
-            })}
+                  <span className={styles.nutriValue}>
+                    {fmtNum(t.value)} <span className={styles.nutriUnit}>{t.unit}</span>
+                  </span>
+                </div>
+              ))}
+            </div>
+            <p className={shared.chartNote}>Nilai per porsi sesuai sumber resep. Resep ini menghasilkan {activeRecipe.servings} porsi.</p>
           </div>
-        </div>
+
+          <div className={styles.recipeSection}>
+            <div className={styles.sectionLabel}>Resep lain yang cocok dengan bahanmu:</div>
+            <p className={shared.chartNote}>Angka pada tombol = jumlah bahan resep yang cocok dengan bahan yang kamu pilih, dan "Kurang" = bahan resep yang belum kamu pilih. Urut dari yang paling banyak cocok.</p>
+            <div className={styles.relatedList}>
+              {matchedRecipes.map(({ recipe, matchedNames }) => {
+                const isActive = activeRecipe?.id === recipe.id;
+                const kurang = missingIngredients(recipe, matchedNames);
+                return (
+                  <button
+                    key={recipe.id}
+                    type="button"
+                    onClick={() => {
+                      onSelectRecipe(recipe.id);
+                      onApplyIngredients(recipe);
+                    }}
+                    className={cx(styles.relatedBtn, isActive && styles.isActive)}
+                  >
+                    <span className={styles.relatedBtnMain}>
+                      {recipe.title}
+                      <span className={styles.relatedBtnScore} title={`${matchedNames.length} dari ${recipe.ingredients.length} bahan resep cocok dengan pilihanmu`}>{matchedNames.length}/{recipe.ingredients.length} bahan</span>
+                    </span>
+                    {kurang.length > 0 && <span className={styles.relatedMissing}>Kurang: {summarizeNames(kurang)}</span>}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
         </div>
       </section>
     );
@@ -257,6 +254,7 @@ export default function RecipeDetail({
           {matchedRecipes.map(({ recipe, matchedNames }) => (
             <button
               key={recipe.id}
+              type="button"
               onClick={() => {
                 onSelectRecipe(recipe.id);
                 onApplyIngredients(recipe);
