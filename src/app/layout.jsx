@@ -5,7 +5,7 @@ const inter = Inter({ subsets: ["latin"] });
 
 export const metadata = {
   title: "rekoMPASI",
-  description: "Cek Gizi dan Rekomendasi Resep MPASI Sesuai Usia Bayi",
+  description: "Rekomendasi MPASI Sesuai Usia Bayi",
 };
 
 export default function RootLayout({ children }) {

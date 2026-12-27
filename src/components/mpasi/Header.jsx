@@ -10,7 +10,7 @@ export default function Header({ completedCoreCount, isDarkMode, setIsDarkMode, 
   const navItems = [
     { id: 'section-usia', label: 'Usia', icon: CalendarDays },
     { id: 'section-bahan', label: 'Bahan', icon: Carrot },
-    { id: 'section-hasil', label: 'Cek Gizi', icon: CheckCircle2 },
+    { id: 'section-hasil', label: 'Evaluasi', icon: CheckCircle2 },
     { id: 'section-resep', label: 'Resep', icon: ChefHat },
   ];
 

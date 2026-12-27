@@ -12,7 +12,7 @@ export default function ResultChecker({ selectedIds, safetyWarnings, coreChecks,
     <section className={shared.card}>
       <div className={cx(shared.cardHeading, shared.cardHeadingSpacedLg)}>
         <div className={shared.stepBadge}>3</div>
-        <h2 className={shared.cardTitle}>Hasil Pemeriksaan Menu</h2>
+        <h2 className={shared.cardTitle}>Evaluasi Menu</h2>
       </div>
       <p className={styles.intro}>Centang hijau berarti kelompok gizi itu sudah ada di menu. Perhatikan juga peringatan dan catatan di bawahnya.</p>
 
