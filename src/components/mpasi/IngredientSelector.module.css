@@ -1,0 +1,155 @@
+/* Pemilih bahan */
+
+.selectedBox {
+  margin-bottom: 1rem;
+  padding: 0.75rem;
+  border-radius: 0.75rem;
+  background: var(--em-box-bg);
+  border: 1px solid var(--em-box-border);
+}
+
+.selectedBoxTitle {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #065f46;
+  margin-bottom: 0.5rem;
+}
+
+:global(.dark) .selectedBoxTitle { color: #6ee7b7; }
+
+.selectedBoxList { display: flex; flex-wrap: wrap; gap: 0.375rem; }
+
+.selectedTag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.125rem 0.5rem;
+  border-radius: 0.375rem;
+  background: var(--c-surface);
+  border: 1px solid var(--em-border);
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--c-text-700);
+  box-shadow: var(--shadow-sm);
+}
+
+:global(.dark) .selectedTag { background: #1e293b; color: #e2e8f0; }
+
+.selectedTagRemove { margin-left: 0.125rem; color: #94a3b8; }
+
+.selectedTagRemove:hover { color: #f43f5e; }
+
+.selectedTagRemove svg { width: 0.625rem; height: 0.625rem; }
+
+.categoryTabs {
+  display: flex;
+  gap: 0.375rem;
+  overflow-x: auto;
+  padding-bottom: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.categoryTab {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0.375rem 0.75rem;
+  border-radius: 9999px;
+  font-size: 0.75rem;
+  line-height: 1rem;
+  font-weight: 600;
+  border: 1px solid var(--c-border-2);
+  background: var(--c-surface-2);
+  color: var(--c-text-600);
+  transition: background-color 0.15s, color 0.15s, border-color 0.15s;
+}
+
+.categoryTab:hover { background: var(--c-surface-hover); }
+
+.categoryTab.isActive,
+.categoryTab.isActive:hover { background: #047857; border-color: #047857; color: #fff; }
+
+.categoryTab.isActive.isDanger,
+.categoryTab.isActive.isDanger:hover { background: #dc2626; border-color: #dc2626; }
+
+.categoryTabDot { width: 0.5rem; height: 0.5rem; border-radius: 9999px; }
+
+.categoryTabDotWhite { background: #fff; }
+
+.ingredientList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.375rem;
+  max-height: 320px;
+  overflow-y: auto;
+  padding-right: 0.25rem;
+}
+
+.ingredientBtn {
+  padding: 0.375rem 0.625rem;
+  min-height: 36px;
+  border-radius: 0.5rem;
+  font-size: 0.75rem;
+  line-height: 1rem;
+  font-weight: 500;
+  border: 1px solid var(--c-border-2);
+  background: var(--c-surface);
+  color: var(--c-text-600);
+  transition: all 0.2s;
+}
+
+:global(.dark) .ingredientBtn { background: #1e293b; }
+
+.ingredientBtn:hover { border-color: var(--c-border-hover); background: var(--c-surface-2); }
+
+:global(.dark) .ingredientBtn:hover { background: #334155; }
+
+.ingredientBtn.isSelected,
+.ingredientBtn.isSelected:hover {
+  background: #047857;
+  border-color: #047857;
+  color: #fff;
+  box-shadow: var(--shadow-sm);
+}
+
+.ingredientBtn.isSelected.isDanger,
+.ingredientBtn.isSelected.isDanger:hover { background: #dc2626; border-color: #dc2626; }
+
+
+
+
+
+
+
+
+
+
+
+@media (min-width: 640px) {
+  .selectedBoxTitle { font-size: 0.75rem; line-height: 1rem; }
+  .selectedTag { padding: 0.25rem 0.625rem; font-size: 0.75rem; line-height: 1rem; }
+  .selectedTagRemove { margin-left: 0.25rem; }
+  .selectedTagRemove svg { width: 0.75rem; height: 0.75rem; }
+  .categoryTabs { gap: 0.5rem; }
+  .categoryTab { font-size: 0.875rem; line-height: 1.25rem; }
+  .ingredientList { gap: 0.5rem; max-height: 380px; padding-right: 0.5rem; }
+  .ingredientBtn { min-height: 40px; font-size: 0.875rem; line-height: 1.25rem; }
+}
+
+.riskNote {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+  padding: 0.5rem 0.75rem;
+  border-radius: 0.75rem;
+  border: 1px solid #fecaca;
+  background: #fef2f2;
+  color: #991b1b;
+  font-size: 0.75rem;
+  line-height: 1.125rem;
+}
+:global(.dark) .riskNote { background: rgba(127, 29, 29, 0.2); border-color: rgba(153, 27, 27, 0.5); color: #fca5a5; }
+.riskNote svg { flex-shrink: 0; width: 1rem; height: 1rem; margin-top: 0.0625rem; }
+.chipWarn { display: inline; width: 0.875rem; height: 0.875rem; margin: -0.125rem 0.25rem 0 0; vertical-align: middle; }

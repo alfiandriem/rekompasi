@@ -1,0 +1,103 @@
+/* Langkah 2: pilih bahan atau resep (tab) */
+
+.cardToolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.toolbarActions { display: flex; align-items: center; gap: 0.375rem; }
+
+.pillBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 0.25rem 0.5rem;
+  border-radius: 0.5rem;
+  transition: background-color 0.15s, color 0.15s, border-color 0.15s;
+}
+
+.pillBtn svg { width: 0.75rem; height: 0.75rem; }
+
+.pillBtnEmerald { background: var(--em-tint-bg); color: var(--em-soft-fg); }
+
+.pillBtnEmerald:hover { background: var(--em-tint-hover); }
+
+.pillBtnRose { background: var(--rose-tint-bg); color: #be123c; }
+
+:global(.dark) .pillBtnRose { color: #fb7185; }
+
+.pillBtnRose:hover { background: var(--rose-tint-hover); }
+
+.tabs {
+  display: flex;
+  gap: 0.25rem;
+  padding: 0.25rem;
+  margin-bottom: 1rem;
+  border-radius: 0.75rem;
+  background: var(--c-surface-3);
+}
+.tab {
+  flex: 1 1 0%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.375rem;
+  padding: 0.5rem 0.75rem;
+  border-radius: 0.5rem;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  font-weight: 700;
+  text-align: center;
+  color: var(--c-muted);
+  transition: background-color 0.15s, color 0.15s, box-shadow 0.15s;
+}
+.tab:hover { color: var(--c-text-800); }
+.tab svg { width: 1rem; height: 1rem; }
+.tab.isActive,
+.tab.isActive:hover {
+  background: var(--c-raised);
+  color: var(--em-soft-fg);
+  box-shadow: var(--shadow-sm);
+}
+
+@media (min-width: 640px) {
+  .toolbarActions { gap: 0.5rem; }
+  .pillBtn { font-size: 0.75rem; line-height: 1rem; padding: 0.375rem 0.75rem; }
+}
+
+.status {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+  padding: 0.5rem 0.75rem;
+  border-radius: 0.75rem;
+  border: 1px solid var(--em-border);
+  background: var(--em-tint-bg);
+  color: var(--c-text-800);
+  font-size: 0.75rem;
+  line-height: 1.125rem;
+}
+.statusBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.25rem 0.625rem;
+  border-radius: 0.5rem;
+  background: #047857;
+  color: #fff;
+  font-size: 0.75rem;
+  line-height: 1rem;
+  font-weight: 700;
+  transition: background-color 0.15s;
+}
+.statusBtn:hover { background: #065f46; }
+.statusBtn svg { width: 0.875rem; height: 0.875rem; }

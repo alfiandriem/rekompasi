@@ -1,0 +1,78 @@
+/* Layout halaman utama */
+
+@keyframes fade-slide-up {
+  from { opacity: 0; transform: translateY(var(--slide, 8px)); }
+  to { opacity: 1; transform: none; }
+}
+
+.app {
+  min-height: 100vh;
+  background: var(--c-page);
+  color: var(--c-text);
+  transition: background-color 0.3s, color 0.3s;
+}
+
+.app ::selection,
+.app::selection { background: #a7f3d0; }
+
+:global(.dark) .app ::selection,
+:global(.dark) .app::selection { background: #065f46; }
+
+.main {
+  padding-top: 1.5rem;
+  padding-bottom: 6rem;
+}
+
+.layoutGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.5rem;
+}
+
+.colLeft > * + *,
+.colRight > * + *,
+.inputSection > * + * { margin-top: 1.5rem; }
+
+.inputSection,
+.scrollTarget { scroll-margin-top: 8rem; }
+
+.backToTop {
+  position: fixed;
+  bottom: 1.5rem;
+  right: 1.5rem;
+  z-index: 40;
+  padding: 0.75rem;
+  border-radius: 9999px;
+  background: #1e293b;
+  color: #fff;
+  box-shadow: var(--shadow-lg);
+  transition: all 0.3s;
+  --slide: 16px;
+  animation: fade-slide-up 0.3s ease-out;
+}
+
+:global(.dark) .backToTop { background: #334155; }
+
+.backToTop:hover { background: #334155; }
+
+:global(.dark) .backToTop:hover { background: #475569; }
+
+.backToTop svg { width: 1.25rem; height: 1.25rem; }
+
+@media (min-width: 640px) {
+  .main { padding-top: 2rem; }
+  .layoutGrid { gap: 2rem; }
+  .colLeft > * + *,
+  .colRight > * + *,
+  .inputSection > * + * { margin-top: 2rem; }
+}
+
+@media (min-width: 1024px) {
+  .layoutGrid { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+  .colLeft { grid-column: span 5 / span 5; }
+  .colRight { grid-column: span 7 / span 7; }
+}
+
+@media (max-width: 639px) {
+  .backToTop { bottom: 5.25rem; }
+}

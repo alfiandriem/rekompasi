@@ -1,0 +1,156 @@
+/* Style bersama: layout container, card, tombol utama, grafik batang */
+
+.container {
+  width: 100%;
+  max-width: 80rem;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 1rem;
+  padding-right: 1rem;
+}
+
+.card {
+  background: var(--c-surface);
+  border: 1px solid var(--c-border);
+  border-radius: 1.5rem;
+  padding: 1.25rem;
+  box-shadow: var(--shadow-sm);
+  transition: background-color 0.3s, border-color 0.3s;
+}
+
+.cardCenter { text-align: center; padding: 2rem; transition: none; }
+
+.cardCenterSm { text-align: center; padding: 1.5rem; transition: none; }
+
+.cardHeading { display: flex; align-items: center; gap: 0.5rem; }
+
+.cardHeadingSpaced { margin-bottom: 1rem; }
+
+.cardHeadingSpacedLg { margin-bottom: 1rem; }
+
+.cardTitle {
+  font-size: 1rem;
+  line-height: 1.5rem;
+  font-weight: 700;
+  color: var(--c-heading);
+}
+
+.stepBadge {
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: 9999px;
+  background: var(--em-soft-bg);
+  color: var(--em-soft-fg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.75rem;
+  line-height: 1rem;
+  font-weight: 700;
+}
+
+.btnPrimary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  background: #047857;
+  color: #fff;
+  font-weight: 700;
+  box-shadow: var(--shadow-sm);
+  transition: background-color 0.15s;
+}
+
+.btnPrimary:hover { background: #065f46; }
+
+.btnPrimarySm {
+  margin-top: 0.5rem;
+  padding: 0.375rem 0.75rem;
+  border-radius: 0.5rem;
+  font-size: 0.75rem;
+  line-height: 1rem;
+}
+
+.btnPrimarySm svg { width: 0.875rem; height: 0.875rem; }
+
+.btnPrimaryMd {
+  padding: 0.5rem 1rem;
+  border-radius: 0.75rem;
+  font-size: 0.75rem;
+  line-height: 1rem;
+}
+
+.btnPrimaryMd svg { width: 1rem; height: 1rem; }
+
+.chart > * + * { margin-top: 0.5rem; }
+
+.chartHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 1.75rem; /* samakan tinggi baris judul dengan yang berisi toggle */
+}
+
+.chartTitle { font-size: 0.75rem; line-height: 1rem; font-weight: 700; color: var(--c-text-700); }
+
+.chartTitleAccent { color: #047857; }
+
+:global(.dark) .chartTitleAccent { color: #34d399; }
+
+.chartBar {
+  display: flex;
+  height: 0.625rem;
+  width: 100%;
+  border-radius: 9999px;
+  overflow: hidden;
+  background: var(--c-surface-3);
+}
+
+.chartSegment { transition: all 0.5s; }
+
+.chartLegend { font-size: 0.75rem; }
+
+.chartLegend > * + * { margin-top: 0.25rem; }
+
+.chartLegendItem { display: flex; justify-content: space-between; align-items: center; }
+
+.chartLegendLabel { display: flex; align-items: center; gap: 0.375rem; }
+
+.chartDot { width: 0.375rem; height: 0.375rem; border-radius: 9999px; }
+
+.chartLegendText { font-weight: 500; color: var(--c-text-600-m); }
+
+.chartLegendTextTruncate {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 100px;
+}
+
+.chartLegendValue { font-weight: 700; color: var(--c-text-800); }
+
+@media (min-width: 640px) {
+  .container { padding-left: 1.5rem; padding-right: 1.5rem; }
+  .card { padding: 1.5rem; }
+  .cardCenter { padding: 2rem; }
+  .cardCenterSm { padding: 2rem; }
+  .cardHeadingSpacedLg { margin-bottom: 1.25rem; }
+  .cardTitle { font-size: 1.125rem; line-height: 1.75rem; }
+  .stepBadge { width: 2rem; height: 2rem; font-size: 0.875rem; line-height: 1.25rem; }
+  .btnPrimaryMd { font-size: 0.875rem; line-height: 1.25rem; }
+  .chart > * + * { margin-top: 0.75rem; }
+  .chartTitle { font-size: 0.875rem; line-height: 1.25rem; }
+  .chartBar { height: 0.75rem; }
+  .chartLegend { font-size: 0.75rem; line-height: 1rem; }
+  .chartDot { width: 0.5rem; height: 0.5rem; }
+  .chartLegendTextTruncate { max-width: none; }
+}
+
+@media (min-width: 1024px) {
+  .container { padding-left: 2rem; padding-right: 2rem; }
+}
+
+.chartNote { margin-top: 0.375rem; font-size: 0.75rem; line-height: 1.35; color: var(--c-muted); }
+
+@media (min-width: 640px) {
+  .chartNote { font-size: 0.75rem; }
+}

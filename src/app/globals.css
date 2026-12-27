@@ -1,0 +1,136 @@
+/* ==========================================================================
+   rekoMPASI — style global (reset + design tokens)
+   Dark mode: class "dark" pada <html> (di-toggle oleh useMpasiChecker)
+   Style komponen ada di file *.module.css masing-masing.
+   ========================================================================== */
+
+/* ---------- Reset ringan ---------- */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  border: 0 solid #e5e7eb;
+}
+html {
+  line-height: 1.5;
+  -webkit-text-size-adjust: 100%;
+  font-family: ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji";
+}
+body { line-height: inherit; }
+h1, h2, h3, h4, h5, h6 { font-size: inherit; font-weight: inherit; }
+ul, ol { list-style: none; }
+svg, img { display: block; vertical-align: middle; max-width: 100%; }
+button, input, select {
+  font: inherit;
+  color: inherit;
+  letter-spacing: inherit;
+  background: transparent;
+}
+button { cursor: pointer; text-align: inherit; }
+strong { font-weight: 700; }
+
+/* ---------- Design tokens ---------- */
+:root {
+  --c-page: #f8fafc;
+  --c-text: #1e293b;
+  --c-heading: #0f172a;
+  --c-surface: #ffffff;
+  --c-surface-2: #f8fafc;
+  --c-surface-2-half: #f8fafc;
+  --c-surface-3: #f1f5f9;
+  --c-surface-hover: #f1f5f9;
+  --c-raised: #ffffff;
+  --c-border: #e2e8f0;
+  --c-border-2: #e2e8f0;
+  --c-border-soft: #f1f5f9;
+  --c-border-hover: #cbd5e1;
+  --c-text-700: #334155;
+  --c-text-800: #1e293b;
+  --c-text-600: #475569;
+  --c-text-600-m: #475569;
+  --c-muted: #64748b;
+  --c-faint: #94a3b8;
+
+  --em-soft-bg: #d1fae5;
+  --em-soft-fg: #047857;
+  --em-tint-bg: #ecfdf5;
+  --em-tint-hover: #d1fae5;
+  --em-strong: #064e3b;
+  --em-text-800: #065f46;
+  --em-icon: #059669;
+  --em-accent: #047857;
+  --em-border: #a7f3d0;
+  --em-box-bg: rgba(236, 253, 245, 0.5);
+  --em-box-border: #d1fae5;
+
+  --rose-tint-bg: #fff1f2;
+  --rose-tint-hover: #ffe4e6;
+  --rose-fg: #be123c;
+  --rose-border: #ffe4e6;
+  --rose-track: #ffe4e6;
+  --indigo-track: #e0e7ff;
+  --indigo-fg: #4338ca;
+
+  --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1);
+  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.1);
+}
+
+.dark {
+  --c-page: #020617;
+  --c-text: #e2e8f0;
+  --c-heading: #ffffff;
+  --c-surface: #0f172a;
+  --c-surface-2: #1e293b;
+  --c-surface-2-half: rgba(30, 41, 59, 0.5);
+  --c-surface-3: #1e293b;
+  --c-surface-hover: #334155;
+  --c-raised: #334155;
+  --c-border: #1e293b;
+  --c-border-2: #334155;
+  --c-border-soft: #1e293b;
+  --c-border-hover: #475569;
+  --c-text-700: #cbd5e1;
+  --c-text-800: #e2e8f0;
+  --c-text-600: #cbd5e1;
+  --c-text-600-m: #94a3b8;
+  --c-muted: #94a3b8;
+  --c-faint: #64748b;
+
+  --em-soft-bg: rgba(6, 78, 59, 0.5);
+  --em-soft-fg: #6ee7b7;
+  --em-tint-bg: rgba(6, 78, 59, 0.3);
+  --em-tint-hover: rgba(6, 78, 59, 0.5);
+  --em-strong: #d1fae5;
+  --em-text-800: #6ee7b7;
+  --em-icon: #34d399;
+  --em-accent: #34d399;
+  --em-border: #047857;
+  --em-box-bg: rgba(6, 78, 59, 0.2);
+  --em-box-border: rgba(6, 95, 70, 0.5);
+
+  --rose-tint-bg: rgba(136, 19, 55, 0.3);
+  --rose-tint-hover: rgba(136, 19, 55, 0.5);
+  --rose-fg: #fb7185;
+  --rose-border: rgba(159, 18, 57, 0.5);
+  --rose-track: rgba(136, 19, 55, 0.5);
+  --indigo-track: rgba(49, 46, 129, 0.5);
+  --indigo-fg: #818cf8;
+}
+
+/* ---------- Body ---------- */
+body {
+  background-color: #f8fafc;
+  color: #0f172a;
+}
+.dark body { background-color: #020617; }
+
+/* Hormati pengguna yang memilih mengurangi animasi */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

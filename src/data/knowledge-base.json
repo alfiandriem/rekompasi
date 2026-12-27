@@ -1,0 +1,99 @@
+{
+  "versi": "1.0",
+  "deskripsi": "Basis pengetahuan rekoMPASI. Semua aturan pemeriksaan gizi, peringatan keamanan, evaluasi kombinasi bahan, dan pencocokan resep ada di file ini. Program (lib/inference-engine.js) hanya menjalankan aturan; mengubah aturan tidak perlu mengubah kode.",
+  "kategoriBahan": {
+    "karbo": "Karbohidrat",
+    "hewani": "Protein hewani",
+    "nabati": "Protein nabati",
+    "lemak": "Lemak tambahan",
+    "sayur": "Sayur",
+    "buah": "Buah",
+    "larangan": "Bahan berisiko"
+  },
+  "aturanKelengkapan": [
+    {
+      "id": "K1",
+      "kunci": "karbo",
+      "label": "Karbohidrat",
+      "jikaAdaKategori": ["karbo"],
+      "sumber": "Belum dicantumkan. Isi dengan nama dokumen dan halaman acuan."
+    },
+    {
+      "id": "K2",
+      "kunci": "hewani",
+      "label": "Protein Hewani (Prioritas)",
+      "jikaAdaKategori": ["hewani"],
+      "sumber": "Belum dicantumkan. Isi dengan nama dokumen dan halaman acuan."
+    },
+    {
+      "id": "K3",
+      "kunci": "lemak",
+      "label": "Lemak Tambahan",
+      "jikaAdaKategori": ["lemak"],
+      "sumber": "Belum dicantumkan. Isi dengan nama dokumen dan halaman acuan."
+    },
+    {
+      "id": "K4",
+      "kunci": "sayur",
+      "label": "Sayur / Buah (Pengenalan)",
+      "jikaAdaKategori": ["sayur", "buah"],
+      "sumber": "Belum dicantumkan. Isi dengan nama dokumen dan halaman acuan."
+    }
+  ],
+  "aturanKombinasi": [
+    {
+      "id": "C1",
+      "judul": "Double Protein",
+      "jikaKategori": ["hewani", "nabati"],
+      "jumlahMinimal": 2,
+      "status": "good",
+      "teks": "Sangat dianjurkan! Kombinasi dua sumber protein meningkatkan kelengkapan asam amino esensial dan zat besi."
+    },
+    {
+      "id": "C2",
+      "judul": "Double Karbohidrat",
+      "jikaKategori": ["karbo"],
+      "jumlahMinimal": 2,
+      "status": "caution",
+      "teks": "Diperbolehkan, tetapi kurangi porsi masing-masing agar tidak memenuhi mangkuk dan menggeser porsi protein hewani."
+    },
+    {
+      "id": "C3",
+      "judul": "Double Lemak",
+      "jikaKategori": ["lemak"],
+      "jumlahMinimal": 2,
+      "status": "good",
+      "teks": "Boleh sebagai penambah kalori (BB booster). {petunjukUsia}",
+      "petunjukUsia": {
+        "6-8m": "Pastikan tekstur tetap lembut dan mudah ditelan di awal MPASI.",
+        "lainnya": "Tetap jaga takaran total agar tidak berlebih."
+      }
+    },
+    {
+      "id": "C4",
+      "judul": "Double Sayur/Buah",
+      "jikaKategori": ["sayur", "buah"],
+      "jumlahMinimal": 2,
+      "status": "caution",
+      "teks": "Boleh untuk pengenalan rasa, batasi total sayur/buah tetap ±1–1½ sdm agar serat tidak menghambat penyerapan zat besi."
+    }
+  ],
+  "aturanKeamanan": [
+    {
+      "id": "S1",
+      "jikaKategoriBahan": "larangan",
+      "peringatanKecualiUsia": ["12-23m"],
+      "peringatanSemuaUsiaUntukBahan": ["kacang_utuh"],
+      "teksCadangan": "Tidak disarankan untuk usia ini.",
+      "sumber": "Belum dicantumkan. Isi dengan nama dokumen dan halaman acuan."
+    }
+  ],
+  "aturanRekomendasiResep": {
+    "deskripsi": "Resep dinilai dari jumlah bahan resep yang cocok dengan bahan terpilih. Urutan: skor tertinggi, lalu rasio kecocokan tertinggi.",
+    "bobotPerBahanCocok": 1,
+    "bonusJikaProteinHewaniCocok": 0.5,
+    "jumlahMaksimal": 6,
+    "kataUmumDiabaikan": ["air", "minyak", "garam", "gula", "kaldu", "daun", "bawang", "putih", "merah"],
+    "panjangKataMinimal": 3
+  }
+}

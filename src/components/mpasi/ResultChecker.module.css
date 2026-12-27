@@ -1,0 +1,176 @@
+/* Hasil koreksi menu */
+
+@keyframes fade-zoom {
+  from { opacity: 0; transform: scale(0.95); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes fade-slide-down {
+  from { opacity: 0; transform: translateY(-8px); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes fade-slide-up {
+  from { opacity: 0; transform: translateY(var(--slide, 8px)); }
+  to { opacity: 1; transform: none; }
+}
+
+.alertDanger {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+  padding: 0.75rem;
+  border-radius: 0.75rem;
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  box-shadow: var(--shadow-sm);
+  animation: fade-slide-down 0.3s ease-out;
+}
+
+:global(.dark) .alertDanger { background: rgba(127, 29, 29, 0.2); border-color: rgba(153, 27, 27, 0.5); }
+
+.alertDangerIcon { width: 1rem; height: 1rem; flex-shrink: 0; margin-top: 0.125rem; color: #dc2626; }
+
+:global(.dark) .alertDangerIcon { color: #f87171; }
+
+.alertDangerTitle { font-size: 0.75rem; line-height: 1rem; font-weight: 700; color: #991b1b; margin-bottom: 0.25rem; }
+
+:global(.dark) .alertDangerTitle { color: #fca5a5; }
+
+.alertDangerList {
+  font-size: 0.75rem;
+  line-height: 1rem;
+  color: #b91c1c;
+  list-style: disc;
+  padding-left: 1rem;
+}
+
+:global(.dark) .alertDangerList { color: #f87171; }
+
+.alertDangerList > * + * { margin-top: 0.25rem; }
+
+.checkGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.checkCard {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 0.5rem;
+  border-radius: 0.75rem;
+  border: 1px solid var(--c-border-2);
+  background: var(--c-surface-2-half);
+  color: var(--c-muted);
+  transition: all 0.3s;
+}
+
+.checkCard.isOk {
+  background: var(--em-tint-bg);
+  border-color: var(--em-border);
+  color: var(--em-strong);
+}
+
+:global(.dark) .checkCard.isOk { border-color: #065f46; color: #a7f3d0; }
+
+:global(.dark) .checkCard { color: #94a3b8; }
+
+:global(.dark) .checkCard.isOk { color: #a7f3d0; }
+
+.checkCardIcon { width: 1.25rem; height: 1.25rem; margin-bottom: 0.25rem; color: #cbd5e1; }
+
+:global(.dark) .checkCardIcon { color: #475569; }
+
+.checkCard.isOk .checkCardIcon { color: #10b981; }
+
+:global(.dark) .checkCard.isOk .checkCardIcon { color: #34d399; }
+
+.checkCardLabel { font-size: 0.75rem; font-weight: 700; line-height: 1.25; }
+
+.evalList > * + * { margin-top: 0.5rem; }
+
+.evalListTitle { font-size: 0.75rem; line-height: 1rem; font-weight: 700; color: var(--c-text-800); }
+
+.evalCard {
+  display: flex;
+  gap: 0.5rem;
+  padding: 0.625rem;
+  border-radius: 0.75rem;
+  border: 1px solid;
+  font-size: 0.75rem;
+  line-height: 1rem;
+  animation: fade-slide-up 0.3s ease-out;
+}
+
+.evalCardGood { background: rgba(240, 253, 250, 0.5); border-color: #ccfbf1; color: #134e4a; }
+
+:global(.dark) .evalCardGood { background: rgba(19, 78, 74, 0.2); border-color: rgba(17, 94, 89, 0.5); color: #99f6e4; }
+
+.evalCardCaution { background: rgba(255, 251, 235, 0.5); border-color: #fef3c7; color: #78350f; }
+
+:global(.dark) .evalCardCaution { background: rgba(120, 53, 15, 0.2); border-color: rgba(146, 64, 14, 0.5); color: #fde68a; }
+
+.evalCardIcon { margin-top: 0.125rem; }
+
+.evalCardIcon svg { width: 0.875rem; height: 0.875rem; }
+
+.evalCardGood .evalCardIcon svg { color: #0d9488; }
+
+:global(.dark) .evalCardGood .evalCardIcon svg { color: #2dd4bf; }
+
+.evalCardCaution .evalCardIcon svg { color: #d97706; }
+
+:global(.dark) .evalCardCaution .evalCardIcon svg { color: #fbbf24; }
+
+.evalCardTitle { font-weight: 700; }
+
+.evalCardText { margin-top: 0.125rem; opacity: 0.9; font-size: 0.75rem; line-height: 1.625; }
+
+.emptyState {
+  text-align: center;
+  padding: 2rem 0;
+  color: var(--c-muted);
+  animation: fade-zoom 0.5s ease-out;
+}
+
+.emptyStateEmoji { font-size: 3rem; line-height: 1; margin-bottom: 0.75rem; }
+
+.emptyStateText { font-size: 0.75rem; line-height: 1rem; font-weight: 500; }
+
+@media (min-width: 640px) {
+  .alertDanger { gap: 0.75rem; margin-bottom: 1.25rem; padding: 1rem; border-radius: 1rem; }
+  .alertDangerIcon { width: 1.25rem; height: 1.25rem; }
+  .alertDangerTitle,
+  .alertDangerList { font-size: 0.875rem; line-height: 1.25rem; }
+  .checkGrid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.75rem; margin-bottom: 1.5rem; }
+  .checkCard { padding: 0.75rem; border-radius: 1rem; }
+  .checkCardIcon { width: 1.5rem; height: 1.5rem; margin-bottom: 0.5rem; }
+  .checkCardLabel { font-size: 0.75rem; line-height: 1rem; }
+  .evalList > * + * { margin-top: 0.75rem; }
+  .evalListTitle { font-size: 0.875rem; line-height: 1.25rem; }
+  .evalCard { gap: 0.75rem; padding: 0.75rem; font-size: 0.875rem; line-height: 1.25rem; }
+  .evalCardIcon svg { width: 1rem; height: 1rem; }
+  .evalCardText { font-size: 0.75rem; line-height: 1.625; }
+  .emptyState { padding: 2.5rem 0; }
+  .emptyStateText { font-size: 0.875rem; line-height: 1.25rem; }
+}
+
+.intro { margin: -0.5rem 0 1rem; font-size: 0.75rem; line-height: 1.25rem; color: var(--c-muted); }
+
+@media (min-width: 640px) {
+  .intro { font-size: 0.8125rem; margin-bottom: 1.25rem; }
+}
+
+.emptyArt { width: 6rem; height: 5rem; margin: 0 auto 0.75rem; color: var(--em-icon); }
+
+/* Kartu kelengkapan berkedip lembut saat kelompok gizi baru terpenuhi */
+@keyframes pop {
+  0% { transform: scale(0.96); }
+  60% { transform: scale(1.04); }
+  100% { transform: scale(1); }
+}
+.checkCard.isOk { animation: pop 0.4s ease-out; }
