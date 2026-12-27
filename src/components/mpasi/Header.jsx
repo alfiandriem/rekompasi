@@ -1,16 +1,17 @@
 'use client';
 
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { CalendarDays, Carrot, CheckCircle2, ChefHat, Sun, Moon, Download } from 'lucide-react';
 import { cx } from '@/lib/cx';
 import shared from '@/styles/shared.module.css';
 import styles from './Header.module.css';
 
 function InstallIconButton() {
+  const wrapRef = useRef(null);
   const [deferredPrompt, setDeferredPrompt] = useState(null);
   const [isIos, setIsIos] = useState(false);
   const [installed, setInstalled] = useState(false);
-  const [showIosGuide, setShowIosGuide] = useState(false);
+  const [showGuide, setShowGuide] = useState(false);
 
   useEffect(() => {
     const ios = /iphone|ipad|ipod/i.test(window.navigator.userAgent);
@@ -21,14 +22,21 @@ function InstallIconButton() {
     setIsIos(ios);
     setInstalled(standalone);
 
+    if (window.__pwaInstallPrompt && !standalone) {
+      setDeferredPrompt(window.__pwaInstallPrompt);
+    }
+
     const onBeforeInstall = (e) => {
       e.preventDefault();
+      window.__pwaInstallPrompt = e;
       setDeferredPrompt(e);
     };
+
     const onInstalled = () => {
+      window.__pwaInstallPrompt = null;
       setInstalled(true);
       setDeferredPrompt(null);
-      setShowIosGuide(false);
+      setShowGuide(false);
     };
 
     window.addEventListener('beforeinstallprompt', onBeforeInstall);
@@ -39,20 +47,34 @@ function InstallIconButton() {
     };
   }, []);
 
-  if (installed || (!deferredPrompt && !isIos)) return null;
+  useEffect(() => {
+    if (!showGuide) return;
+    const onDocClick = (e) => {
+      if (wrapRef.current && !wrapRef.current.contains(e.target)) {
+        setShowGuide(false);
+      }
+    };
+    document.addEventListener('pointerdown', onDocClick);
+    return () => document.removeEventListener('pointerdown', onDocClick);
+  }, [showGuide]);
+
+  if (installed) return null;
 
   const handleClick = async () => {
-    if (deferredPrompt) {
-      deferredPrompt.prompt();
-      await deferredPrompt.userChoice;
+    const promptEvent = deferredPrompt || window.__pwaInstallPrompt;
+    if (promptEvent) {
+      setShowGuide(false);
+      await promptEvent.prompt();
+      await promptEvent.userChoice;
+      window.__pwaInstallPrompt = null;
       setDeferredPrompt(null);
       return;
     }
-    setShowIosGuide((prev) => !prev);
+    setShowGuide((prev) => !prev);
   };
 
   return (
-    <div className={styles.installWrap}>
+    <div ref={wrapRef} className={styles.installWrap}>
       <button
         type="button"
         onClick={handleClick}
@@ -63,11 +85,17 @@ function InstallIconButton() {
         <Download />
       </button>
 
-      {showIosGuide && (
-        <div className={styles.iosPopover} role="dialog" aria-label="Panduan install iOS">
-          <p>
-            Di Safari, ketuk <strong>Share</strong> lalu pilih <strong>Add to Home Screen</strong>.
-          </p>
+      {showGuide && (
+        <div className={styles.iosPopover} role="dialog" aria-label="Panduan install aplikasi">
+          {isIos ? (
+            <p>
+              Di Safari, ketuk <strong>Share</strong> lalu pilih <strong>Add to Home Screen</strong>.
+            </p>
+          ) : (
+            <p>
+              Popup install belum siap di sesi ini. Pastikan service worker aktif &amp; buka lewat HTTPS (Vercel/ngrok), atau pakai menu <strong>⋮ → Install app</strong>.
+            </p>
+          )}
         </div>
       )}
     </div>
