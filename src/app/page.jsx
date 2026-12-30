@@ -8,6 +8,7 @@ import InputSelector from '@/components/mpasi/InputSelector';
 import ResultChecker from '@/components/mpasi/ResultChecker';
 import RecipeDetail from '@/components/mpasi/RecipeDetail';
 import HowToUse from '@/components/mpasi/HowToUse';
+import MyMenu from '@/components/mpasi/MyMenu';
 import SourceNote from '@/components/mpasi/SourceNote';
 import { ArrowUp } from 'lucide-react';
 import { cx } from '@/lib/cx';
@@ -42,7 +43,7 @@ export default function MpasiCheckerPage() {
       },
       { rootMargin: '-20% 0px -60% 0px', threshold: 0 }
     );
-    const sections = ['section-usia', 'section-bahan', 'section-hasil', 'section-resep'];
+    const sections = ['section-usia', 'section-bahan', 'section-hasil', 'section-racik', 'section-resep'];
     sections.forEach((id) => {
       const el = document.getElementById(id);
       if (el) observer.observe(el);
@@ -111,6 +112,16 @@ export default function MpasiCheckerPage() {
                 matchedRecipes={matchedRecipes}
                 selectedAge={selectedAge}
               />
+            </div>
+
+            <div id="section-racik" className={styles.scrollTarget}>
+            <MyMenu
+              selectedItems={selectedItems}
+              coreChecks={coreChecks}
+              safetyWarnings={safetyWarnings}
+              guideline={guideline}
+              toggleItem={toggleItem}
+            />
             </div>
 
             <div id="section-resep" className={styles.scrollTarget}>

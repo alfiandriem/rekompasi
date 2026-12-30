@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useEffect, useRef, useState } from 'react';
-import { CalendarDays, Carrot, CheckCircle2, ChefHat, Sun, Moon, Download } from 'lucide-react';
+import { CalendarDays, Carrot, CheckCircle2, ChefHat, Sun, Moon, Download, Utensils } from 'lucide-react';
 import { cx } from '@/lib/cx';
 import shared from '@/styles/shared.module.css';
 import styles from './Header.module.css';
@@ -107,6 +107,7 @@ export default function Header({ completedCoreCount, isDarkMode, setIsDarkMode, 
     { id: 'section-usia', label: 'Usia', icon: CalendarDays },
     { id: 'section-bahan', label: 'Bahan', icon: Carrot },
     { id: 'section-hasil', label: 'Evaluasi', icon: CheckCircle2 },
+    { id: 'section-racik', label: 'Racik', icon: Utensils },
     { id: 'section-resep', label: 'Resep', icon: ChefHat },
   ];
 

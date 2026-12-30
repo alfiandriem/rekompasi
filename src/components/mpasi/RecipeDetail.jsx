@@ -60,21 +60,21 @@ export default function RecipeDetail({
     return (
       <section className={cx(shared.card, styles.recipeCard)}>
         <div className={styles.recipeHeader}>
-          <div>
-            <div className={styles.tagLabel}>
-              <ChefHat /> Resep Terpilih
+          <div className={styles.recipeHeaderMain}>
+            <div className={styles.recipeTopRow}>
+              <div className={styles.tagLabel}>
+                <ChefHat /> Resep Terpilih
+              </div>
+              <button type="button" onClick={handleShare} className={styles.shareBtn}>
+                <Share2 />
+                Bagikan ke WhatsApp
+              </button>
             </div>
             <h3 className={styles.recipeTitle}>{activeRecipe.title}</h3>
             <p className={styles.recipeMeta}>
               {activeRecipe.category} • {activeRecipe.servings} porsi
             </p>
             <p className={styles.recipeSource}>Sumber resep: {activeRecipe.sourceRef}</p>
-            <div className={styles.recipeActions}>
-              <button type="button" onClick={handleShare} className={styles.shareBtn}>
-                <Share2 />
-                Bagikan ke WhatsApp
-              </button>
-            </div>
           </div>
         </div>
 
@@ -231,7 +231,7 @@ export default function RecipeDetail({
                   >
                     <span className={styles.relatedBtnMain}>
                       {recipe.title}
-                      <span className={styles.relatedBtnScore} title={`${matchedNames.length} dari ${recipe.ingredients.length} bahan resep cocok dengan pilihanmu`}>{matchedNames.length}/{recipe.ingredients.length} bahan</span>
+                      <span className={styles.relatedBtnScore} title={`${matchedNames.length} dari ${recipe.ingredients.length} bahan resep cocok dengan pilihanmu`}>{matchedNames.length} dari {recipe.ingredients.length} bahan</span>
                     </span>
                     {kurang.length > 0 && <span className={styles.relatedMissing}>Kurang: {summarizeNames(kurang)}</span>}
                   </button>
@@ -246,11 +246,14 @@ export default function RecipeDetail({
 
   if (matchedRecipes.length > 0) {
     return (
-      <section className={cx(shared.card, shared.cardCenter)}>
-        <ChefHat className={styles.recipeEmptyIcon} />
-        <h2 className={styles.recipeEmptyTitle}>Pilih Resep Rekomendasi</h2>
-        <p className={styles.recipeEmptyText}>Pilih salah satu resep yang cocok dengan bahanmu untuk melihat detail gizi dan cara pembuatannya.</p>
-        <div className={styles.recipeEmptyActions}>
+      <section className={shared.card}>
+        <div className={cx(shared.cardHeading, styles.headingRow)}>
+          <ChefHat className={styles.headingIcon} />
+          <h2 className={styles.headingTitle}>Pilih Resep Rekomendasi</h2>
+        </div>
+        {/* <p className={styles.recipeEmptyText}>Pilih salah satu resep yang cocok dengan bahanmu untuk melihat detail gizi dan cara pembuatannya.</p> */}
+        <p className={styles.recipeEmptyText}>Angka pada tombol = jumlah bahan resep yang cocok dengan bahan yang kamu pilih, dan "Kurang" = bahan resep yang belum kamu pilih. Urut dari yang paling banyak cocok.</p>
+        <div className={cx(styles.recipeEmptyActions, styles.actionsLeft)}>
           {matchedRecipes.map(({ recipe, matchedNames }) => (
             <button
               key={recipe.id}
@@ -261,7 +264,7 @@ export default function RecipeDetail({
               }}
               className={styles.recipeSuggestBtn}
             >
-              <span>{recipe.title} · {matchedNames.length}/{recipe.ingredients.length} bahan cocok</span>
+              <span>{recipe.title} · {matchedNames.length} dari {recipe.ingredients.length} bahan cocok</span>
               {missingIngredients(recipe, matchedNames).length > 0 && (
                 <span className={styles.suggestMissing}>Kurang: {summarizeNames(missingIngredients(recipe, matchedNames))}</span>
               )}

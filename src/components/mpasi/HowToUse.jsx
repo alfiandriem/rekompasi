@@ -9,23 +9,23 @@ import styles from './HowToUse.module.css';
 // Panduan singkat di bagian atas halaman: dari mana mulai dan apa yang terjadi.
 export default function HowToUse({ onStart }) {
   return (
-    <section className={styles.howto} aria-label="Cara memakai rekoMPASI">
-      <h2 className={styles.title}>Cara memakai rekoMPASI</h2>
+    <section className={styles.howto} aria-label="Cara Penggunaan">
+      <h2 className={styles.title}>Cara Penggunaan</h2>
       <p className={styles.lead}>
-        Pilih bahan yang ada di dapur, kami carikan resep yang cocok untuk usia bayi, sekaligus memeriksa apakah menunya sudah lengkap gizinya. Cukup tiga langkah.
+        Pilih bahan yang ada di dapur, lalu racik menu harian sendiri atau pakai resep rekomendasi sesuai usia bayi. Cukup tiga langkah.
       </p>
       <ol className={styles.steps}>
         <li className={styles.step}>
           <span className={styles.num}>1</span>
-          <span><b>Pilih usia bayi.</b> Usia menentukan resep, tekstur, dan peringatan bahan.</span>
+          <span><b>Pilih usia bayi.</b> Usia menentukan takaran, target kalori, resep, dan peringatan bahan.</span>
         </li>
         <li className={styles.step}>
           <span className={styles.num}>2</span>
-          <span><b>Pilih bahan</b> yang ada di dapur, <b>atau pilih resep</b> langsung dari daftar.</span>
+          <span><b>Pilih bahan</b> yang ada di dapur, lalu cek kelengkapan gizinya.</span>
         </li>
         <li className={styles.step}>
           <span className={styles.num}>3</span>
-          <span><b>Lihat hasilnya:</b> kelengkapan gizi, peringatan bahan, dan resep yang cocok.</span>
+          <span><b>Pilih cara menyusun menu:</b> <b>racik</b> menu harianmu sendiri, <b>atau pilih resep</b> rekomendasi.</span>
         </li>
       </ol>
       <button type="button" onClick={onStart} className={cx(shared.btnPrimary, shared.btnPrimaryMd)}>
