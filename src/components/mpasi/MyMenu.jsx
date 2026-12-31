@@ -8,7 +8,7 @@ import shared from '@/styles/shared.module.css';
 import styles from './MyMenu.module.css';
 
 export default function MyMenu({
-  selectedItems, coreChecks, safetyWarnings, guideline, toggleItem,
+  selectedItems, coreChecks, safetyWarnings, guideline, toggleItem, onReset,
 }) {
   const [amounts, setAmounts] = useState({});
 
@@ -30,6 +30,8 @@ export default function MyMenu({
       ) : (
         <>
           <p className={styles.hint}>Takaran awal dihitung otomatis sesuai usia. Sesuaikan dengan kemampuan makan anak.</p>
+          <p className={styles.hint}><b>Hitungan ini untuk sehari.</b> Resep rekomendasi punya porsinya sendiri, jadi angkanya tidak perlu disamakan.</p>
+          <button type="button" className={styles.btn} onClick={() => { setAmounts({}); onReset(); }}>Mulai ulang</button>{' '}
           {Object.keys(amounts).length > 0 && (
             <button type="button" className={styles.btn} onClick={() => setAmounts({})}>Hitung ulang takaran</button>
           )}
@@ -55,14 +57,14 @@ export default function MyMenu({
             </div>
           ))}
 
-          <p><b>Total: {kcal} kkal{daily ? ` dari ±${daily} kkal MPASI per hari` : ''}</b></p>
+          <p className={styles.sticky}><b>Total: {kcal} kkal{daily ? ` dari ±${daily} kkal MPASI per hari` : ''}</b></p>
           {daily > 0 && (
             <>
-              <div className={kcal < daily * 0.9 || kcal > daily * 1.1 ? styles.off : undefined}>
+              <div className={kcal !== daily ? styles.off : undefined}>
               <progress className={styles.bar} max={daily} value={Math.min(kcal, daily)} aria-label="Kalori harian" />
               <p className={styles.hint}>
-                {kcal < daily * 0.9 ? `Masih kurang sekitar ${daily - kcal} kkal. Tambah takaran atau bahan.`
-                  : kcal <= daily * 1.1 ? `✅ Sudah sesuai kebutuhan harian (kisaran ${Math.round(daily * 0.9)}–${Math.round(daily * 1.1)} kkal).`
+                {kcal < daily ? `Masih kurang sekitar ${daily - kcal} kkal. Tambah takaran atau bahan.`
+                  : kcal <= daily ? `✅ Sudah sesuai kebutuhan harian.`
                   : `Lebih sekitar ${kcal - daily} kkal dari perkiraan kebutuhan harian. Kurangi takaran.`}
               </p>
               </div>
@@ -73,8 +75,7 @@ export default function MyMenu({
             const value = estimateMacroKcal(selectedItems, amountOf, m);
             const low = Math.round(daily * m.min);
             const high = Math.round(daily * m.max);
-            // toleransi tampilan 10%, bukan angka pedoman
-            const status = value < Math.round(low * 0.9) ? 'kurang' : value > Math.round(high * 1.1) ? 'lebih' : 'sesuai';
+            const status = value < low ? 'kurang' : value > high ? 'lebih' : 'sesuai';
             return (
               <div key={m.label} className={status === 'sesuai' ? undefined : styles.off}>
                 <p className={styles.hint}>{m.label}: {value} kkal (anjuran {low}–{high}) · {status}</p>
@@ -84,8 +85,12 @@ export default function MyMenu({
           })}
           {uncounted.length > 0 && <p className={styles.warn}>Belum dihitung: {uncounted.join(', ')}. Kalori sebenarnya lebih tinggi.</p>}
 
-          <p className={styles.hint}>Kalori dan zat gizi diperkirakan dari TKPI 2017.</p>
+          {selectedItems.some((i) => i.id === 'keju') && <p className={styles.warn}>Keju mengandung garam. Pakai sedikit saja.</p>}
+          <details className={styles.hint}>
+            <summary>Cara menghitung</summary>
+            <p className={styles.hint}>Kalori dan zat gizi diperkirakan dari TKPI 2017.</p>
           <p className={styles.hint}>Takaran sendok makan peres, bahan dicincang atau dilumatkan. Daging dan ikan dihitung dari data mentah. Hasilnya tidak setepat timbangan.</p>
+          </details>
 
           <p className={styles.hint}>
             {missing.length === 0

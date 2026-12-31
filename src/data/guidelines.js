@@ -74,9 +74,9 @@ export const WHO_KEMENKES_GUIDELINES = {
         portionVolume: '175–250 ml (¾ hingga 1 cangkir/mangkuk penuh)',
         gramGuides: {
             karbo: '50–70 g nasi atau 80–130 g nasi tim / 75–130 g kentang',
-            protein: '80–120 g ayam/ikan, 60–90 g hati ayam, atau 2–3 butir telur/hari',
-            lemak: '1½ sdt (7,5 ml) minyak atau 40–50 g santan per kali makan',
-            sayur: '±1–1½ sdm sayuran matang',
+            protein: '80–120 g ayam/ikan, 75–90 g hati ayam, atau 2–3 butir telur/hari',
+            lemak: '1 sdt (5 ml) minyak atau 50 g santan per kali makan',
+            sayur: '±⅓ gelas sayuran matang per hari',
         },
         servingSteps: [
             'Sajikan makanan keluarga dengan potongan kecil dan bumbu tidak pedas.',

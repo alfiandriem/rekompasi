@@ -10,3 +10,6 @@
 .bar { width: 100%; accent-color: #059669; }
 .off p { color: #d97706; opacity: 1; }
 .off .bar { accent-color: #d97706; }
+/* ringkasan kalori menempel di bawah layar saat menggulir daftar takaran */
+.sticky { position: sticky; bottom: 0; z-index: 5; padding: 8px 0; background: var(--c-surface); }
+@media (max-width: 639px) { .sticky { bottom: calc(60px + env(safe-area-inset-bottom, 0px)); } }

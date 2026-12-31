@@ -43,9 +43,10 @@ export function estimateKcal(item, amount) {
   return ref ? grams(item, amount) / 100 * ref[0] : null;
 }
 
-// Rentang anjuran sebagai bagian dari total energi harian.
+// Komposisi energi MPASI menurut IDAI: karbo 35-60%, protein 10-15%, lemak 30-45%.
+// https://www.idai.or.id/artikel/seputar-kesehatan-anak/nutrisi-pada-bayi-dan-batita-di-era-new-normal-pandemi-covid-19
 export const MACROS = [
-  { label: 'Karbohidrat', min: 0.35, max: 0.65, perGram: 4, index: 3 },
+  { label: 'Karbohidrat', min: 0.35, max: 0.60, perGram: 4, index: 3 },
   { label: 'Protein', min: 0.10, max: 0.15, perGram: 4, index: 1 },
   { label: 'Lemak', min: 0.30, max: 0.45, perGram: 9, index: 2 },
 ];

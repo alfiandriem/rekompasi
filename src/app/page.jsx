@@ -121,6 +121,7 @@ export default function MpasiCheckerPage() {
               safetyWarnings={safetyWarnings}
               guideline={guideline}
               toggleItem={toggleItem}
+              onReset={resetIngredients}
             />
             </div>
 

@@ -65,10 +65,9 @@ export const PRESET_INGREDIENTS = [
     {
         id: 'gula',
         name: 'Gula Pasir / Gula Merah',
-        category: 'karbo',
+        category: 'larangan',
         amount: 0,
-        unit: 'g',
-        note: 'Hindari penambahan gula berlebih di bawah 1 tahun (IDAI).',
+        unit: 'g', note: 'Kemenkes: MPASI sebaiknya tanpa gula tambahan.'
     },
 
     // PROTEIN HEWANI
@@ -146,10 +145,9 @@ export const PRESET_INGREDIENTS = [
     {
         id: 'sosis',
         name: 'Sosis Sapi',
-        category: 'hewani',
+        category: 'larangan',
         amount: 30,
-        unit: 'g',
-        note: 'Makanan olahan tinggi natrium; batasi dan berikan hanya untuk usia > 1 tahun.',
+        unit: 'g', note: 'Makanan olahan tinggi garam, tidak disarankan untuk bayi.'
     },
 
     // PROTEIN NABATI
@@ -188,10 +186,9 @@ export const PRESET_INGREDIENTS = [
     {
         id: 'cokelat',
         name: 'Dark Cooking Chocolate',
-        category: 'lemak',
+        category: 'larangan',
         amount: 10,
-        unit: 'g',
-        note: 'Disarankan untuk usia 12 bulan ke atas.',
+        unit: 'g', note: 'Mengandung gula tambahan, tidak disarankan untuk bayi.'
     },
 
     // SAYURAN

@@ -17,28 +17,28 @@
       "kunci": "karbo",
       "label": "Karbohidrat",
       "jikaAdaKategori": ["karbo"],
-      "sumber": "Belum dicantumkan. Isi dengan nama dokumen dan halaman acuan."
+      "sumber": "Artikel IDAI, Nutrisi pada Bayi dan Batita (2020): MPASI mencakup karbohidrat, protein, lemak, buah atau sayur."
     },
     {
       "id": "K2",
       "kunci": "hewani",
       "label": "Protein Hewani (Prioritas)",
       "jikaAdaKategori": ["hewani"],
-      "sumber": "Belum dicantumkan. Isi dengan nama dokumen dan halaman acuan."
+      "sumber": "Artikel IDAI, Nutrisi pada Bayi dan Batita (2020): MPASI mencakup karbohidrat, protein, lemak, buah atau sayur."
     },
     {
       "id": "K3",
       "kunci": "lemak",
       "label": "Lemak Tambahan",
       "jikaAdaKategori": ["lemak"],
-      "sumber": "Belum dicantumkan. Isi dengan nama dokumen dan halaman acuan."
+      "sumber": "Artikel IDAI, Nutrisi pada Bayi dan Batita (2020): MPASI mencakup karbohidrat, protein, lemak, buah atau sayur."
     },
     {
       "id": "K4",
       "kunci": "sayur",
       "label": "Sayur / Buah (Pengenalan)",
       "jikaAdaKategori": ["sayur", "buah"],
-      "sumber": "Belum dicantumkan. Isi dengan nama dokumen dan halaman acuan."
+      "sumber": "Artikel IDAI, Nutrisi pada Bayi dan Batita (2020): MPASI mencakup karbohidrat, protein, lemak, buah atau sayur."
     }
   ],
   "aturanKombinasi": [
@@ -86,7 +86,7 @@
       "peringatanKecualiUsia": ["12-23m"],
       "peringatanSemuaUsiaUntukBahan": ["kacang_utuh"],
       "teksCadangan": "Tidak disarankan untuk usia ini.",
-      "sumber": "Belum dicantumkan. Isi dengan nama dokumen dan halaman acuan."
+      "sumber": "Gula dan garam: rilis Kemenkes, Batasi Gula dan Garam untuk MPASI (2024). Bahan lain belum dicocokkan dengan dokumen resmi."
     }
   ],
   "aturanRekomendasiResep": {

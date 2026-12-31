@@ -59,6 +59,8 @@ export default function IngredientSelector({
         </div>
       )}
 
+      <h3 className={styles.listTitle}>{activeCat === 'larangan' ? CATEGORY_META[activeCat].label : `Bahan ${CATEGORY_META[activeCat].label}`}</h3>
+
       <div className={styles.ingredientList}>
         {items.map((item) => {
           const selected = selectedIds.includes(item.id);
